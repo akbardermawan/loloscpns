@@ -1,9 +1,24 @@
-import React from "react";
-import { downloadList } from "../common";
+import React, { useEffect } from "react";
+import { downloadList } from "../../common";
 
-const Download = () => {
+const AD_SCRIPT_ID = "native-banner-script";
+const DownloadSoal = () => {
   // Memastikan data selalu berupa array
   const dataSkd = Array.isArray(downloadList) ? downloadList : [];
+
+  //Iklan
+  useEffect(() => {
+    // Hindari memasang script yang sama berulang kali
+    if (document.getElementById(AD_SCRIPT_ID)) return;
+
+    const script = document.createElement("script");
+    script.id = AD_SCRIPT_ID;
+    script.async = true;
+    script.dataset.cfasync = "false";
+    script.src = "https://bauval.org/21/3e6a8b566d88898a7b592eb0a7c4242a";
+
+    document.body.appendChild(script);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#effaff] px-4 py-10 md:px-8">
@@ -35,7 +50,7 @@ const Download = () => {
 
             {/* TITLE */}
             <h1 className="font-poppins text-3xl font-extrabold tracking-tight text-white md:text-4xl lg:text-5xl">
-              Download Soal SKD
+              DownloadSoal Soal SKD
             </h1>
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D5F5FF] md:text-base">
@@ -140,24 +155,9 @@ const Download = () => {
                     {s.url ? (
                       <a
                         href={s.url}
-                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#087DA5] to-[#36A9CE] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-[#087DA5]/20 transition-all duration-300 hover:-translate-y-0.5 hover:from-[#066B8F] hover:to-[#2299BE] hover:shadow-lg hover:shadow-[#087DA5]/30 active:translate-y-0"
                       >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          strokeWidth={2}
-                          stroke="currentColor"
-                          className="h-5 w-5"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M12 16.5V3.75m0 12.75 4.5-4.5m-4.5 4.5L7.5 12M3.75 16.5v2.25A2.25 2.25 0 0 0 6 21h12a2.25 2.25 0 0 0 2.25-2.25V16.5"
-                          />
-                        </svg>
                         Lihat Soal
                         <span className="ml-auto text-lg transition-transform duration-300 group-hover:translate-x-1">
                           →
@@ -201,8 +201,24 @@ const Download = () => {
           </div>
         )}
       </div>
+
+      {/* Tempat Native Banner */}
+      <div className="w-full flex justify-center mt-4">
+        <div className="w-full max-w-5xl  overflow-hidden">
+          <p className="text-gray-400 text-xs px-2 py-1">Iklan</p>
+
+          <div
+            id="container-3e6a8b566d88898a7b592eb0a7c4242a"
+            style={{
+              width: "100%",
+              minHeight: "100px",
+              overflow: "hidden",
+            }}
+          />
+        </div>
+      </div>
     </div>
   );
 };
 
-export default Download;
+export default DownloadSoal;

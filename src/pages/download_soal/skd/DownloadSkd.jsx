@@ -1,9 +1,24 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { downloadSkdList } from "../../../common/index";
 
+const AD_SCRIPT_ID = "native-banner-script";
 const DownloadSkd = () => {
   // Memastikan data selalu berupa array
   const dataSkd = Array.isArray(downloadSkdList) ? downloadSkdList : [];
+
+  //Iklan
+  useEffect(() => {
+    // Hindari memasang script yang sama berulang kali
+    if (document.getElementById(AD_SCRIPT_ID)) return;
+
+    const script = document.createElement("script");
+    script.id = AD_SCRIPT_ID;
+    script.async = true;
+    script.dataset.cfasync = "false";
+    script.src = "https://bauval.org/21/3e6a8b566d88898a7b592eb0a7c4242a";
+
+    document.body.appendChild(script);
+  }, []);
 
   return (
     <div className="min-h-screen bg-sky-50/60">
@@ -71,12 +86,25 @@ const DownloadSkd = () => {
                   {s.url ? (
                     <a
                       href={s.url}
+                      target="_self"
+                      rel="noopener noreferrer"
                       className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0879a8] to-[#219bc5] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-sky-200/70 transition-all duration-300 hover:-translate-y-0.5 hover:from-[#06648e] hover:to-[#1689b5] hover:shadow-lg"
                     >
                       Lihat Soal
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">
-                        →
-                      </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth={2}
+                        stroke="currentColor"
+                        className="h-5 w-5"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 16.5V3.75m0 12.75 4.5-4.5m-4.5 4.5L7.5 12M3.75 16.5v2.25A2.25 2.25 0 0 0 6 21h12a2.25 2.25 0 0 0 2.25-2.25V16.5"
+                        />
+                      </svg>
                     </a>
                   ) : (
                     <button
@@ -108,6 +136,22 @@ const DownloadSkd = () => {
           </div>
         )}
       </section>
+
+      {/* Tempat Native Banner */}
+      <div className="w-full flex justify-center mt-4">
+        <div className="w-full max-w-5xl  overflow-hidden">
+          <p className="text-gray-400 text-xs px-2 py-1">Iklan</p>
+
+          <div
+            id="container-3e6a8b566d88898a7b592eb0a7c4242a"
+            style={{
+              width: "100%",
+              minHeight: "100px",
+              overflow: "hidden",
+            }}
+          />
+        </div>
+      </div>
     </div>
   );
 };

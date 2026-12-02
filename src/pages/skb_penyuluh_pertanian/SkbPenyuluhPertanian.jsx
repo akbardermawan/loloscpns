@@ -1,12 +1,26 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { skbPenyuluhPertanianList } from "../../common";
 
+const AD_SCRIPT_ID = "native-banner-script";
 const SkbPenyuluhPertanian = () => {
   // Memastikan data selalu berupa array
   const dataSkb = Array.isArray(skbPenyuluhPertanianList)
     ? skbPenyuluhPertanianList
     : [];
 
+  //Iklan
+  useEffect(() => {
+    // Hindari memasang script yang sama berulang kali
+    if (document.getElementById(AD_SCRIPT_ID)) return;
+
+    const script = document.createElement("script");
+    script.id = AD_SCRIPT_ID;
+    script.async = true;
+    script.dataset.cfasync = "false";
+    script.src = "https://bauval.org/21/3e6a8b566d88898a7b592eb0a7c4242a";
+
+    document.body.appendChild(script);
+  }, []);
   return (
     <div className="min-h-screen bg-sky-50/60">
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -117,6 +131,22 @@ const SkbPenyuluhPertanian = () => {
           </div>
         )}
       </section>
+
+      {/* Tempat Native Banner */}
+      <div className="w-full flex justify-center mt-4">
+        <div className="w-full max-w-5xl  overflow-hidden">
+          <p className="text-gray-400 text-xs px-2 py-1">Iklan</p>
+
+          <div
+            id="container-3e6a8b566d88898a7b592eb0a7c4242a"
+            style={{
+              width: "100%",
+              minHeight: "100px",
+              overflow: "hidden",
+            }}
+          />
+        </div>
+      </div>
     </div>
   );
 };

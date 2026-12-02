@@ -6,6 +6,9 @@ const NAVBAR = [
     id: 2,
     name: "ABOUT",
     url: "/about",
+    children: [
+      { id: 1, name: "v1 cpns", url: "https://akbarcpns.netlify.app/" },
+    ],
   },
   {
     id: 3,
@@ -254,6 +257,12 @@ const listQuestions = [
   //   image: "/",
   //   url: "/skb/psikolog-klinis",
   // },
+  {
+    id: 36,
+    title: "SKB Penyuluh Kehutanan",
+    image: "/img/skb-penyuluhKehutanan.jpg",
+    url: "/skb-penyuluh-kehutanan",
+  },
 ];
 
 const downloadList = [
@@ -296,6 +305,21 @@ const skdList = [
   },
   {
     id: 4,
+    title: "SKD 4",
+    edition: "2026",
+    url: "/skd/skd4",
+    image: "/img/skd.webp",
+  },
+  {
+    id: 5,
+    title: "SKD 5",
+    edition: "2026",
+    url: "/skd/skd5",
+    image: "/img/skd.webp",
+  },
+
+  {
+    id: 10,
     title: "SKD VIP 1 + Pembahasan",
     edition: "2026",
     url: "/skd/skdvip1",

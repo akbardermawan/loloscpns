@@ -33,18 +33,19 @@ import SkbDokter from "../pages/skb_dokter/SkbDokter";
 import SkbDokterGigi from "../pages/skb_dokter_gigi/SkbDokterGigi";
 import SkbPengawasBenihTanaman from "../pages/skb_pengawas_benih_tanaman/SkbPengawasBenihTanaman";
 import Contact from "../pages/Contact";
-import Download from "../pages/Download";
+import DownloadSoal from "../pages/download_soal/DownloadSoal";
 import DownloadSkd from "../pages/download_soal/skd/DownloadSkd";
 import LoginSkbPenyuluhPertanian3 from "../pages/skb_penyuluh_pertanian/skbpenyuluhpertanian3/LoginSkbPenyuluhPertanian3";
 import RoomSkbPenyuluhPertanian3 from "../pages/skb_penyuluh_pertanian/skbpenyuluhpertanian3/RoomSkbPenyuluhPertanian3";
 import ResultSkbPenyuluhPertanian3 from "../pages/skb_penyuluh_pertanian/skbpenyuluhpertanian3/ResultSkbPenyuluhPertanian3";
+import DownloadSkd1 from "../pages/download_soal/skd/skd1/DownloadSkd1";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<App />}>
       <Route index={true} path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
-      <Route path="/download" element={<Download />} />
+      <Route path="/download" element={<DownloadSoal />} />
       <Route path="/contact" element={<Contact />} />
 
       <Route path="/skd" element={<Skd />} />
@@ -122,6 +123,7 @@ const router = createBrowserRouter(
       />
 
       <Route path="/download/skd" element={<DownloadSkd />} />
+      <Route path="/download-skd/skd1" element={<DownloadSkd1 />} />
     </Route>,
   ),
 );
